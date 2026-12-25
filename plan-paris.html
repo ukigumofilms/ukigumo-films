@@ -62,6 +62,7 @@
       z-index: 2;
       text-align: center;
       color: white;
+      transform: translateY(18%);
     }
     .page-hero__title {
       font-family: "Cormorant Garamond", serif;
@@ -69,6 +70,7 @@
       font-weight: 300;
       letter-spacing: 0.15em;
       color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
       opacity: 0;
       filter: blur(3px);
       transition: opacity 0.8s ease, filter 0.6s ease;
@@ -80,12 +82,13 @@
     }
     .page-hero__subtitle {
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      font-size: clamp(1.4rem, 3.8vw, 1.9rem);
       font-weight: 300;
-      letter-spacing: 0.25em;
-      margin-top: 0.8rem;
+      letter-spacing: 0.3em;
+      margin-top: 1rem;
       margin-bottom: 0;
-      color: rgba(255,255,255,0.8);
+      color: rgba(255,255,255,0.95);
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5);
       opacity: 0;
       filter: blur(3px);
       transition: opacity 0.8s ease, filter 0.6s ease;
@@ -98,18 +101,19 @@
 
     .page-hero__sub2 {
       font-family: "Inter", "Noto Sans JP", sans-serif;
-      font-size: clamp(0.45rem, 1vw, 0.52rem);
-      font-weight: 300;
-      letter-spacing: 0.2em;
-      margin-top: 0;
-      color: rgba(255,255,255,0.4);
+      font-size: clamp(0.5rem, 1vw, 0.6rem);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      margin-top: 0.6rem;
+      color: rgba(255,255,255,0.85);
       text-transform: uppercase;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.5);
       opacity: 0;
       filter: blur(3px);
       transition: opacity 0.8s ease, filter 0.6s ease;
     }
     .page-hero__sub2.show {
-      opacity: 0.5;
+      opacity: 0.9;
       filter: blur(0);
       transition: opacity 1.8s cubic-bezier(0.19, 1, 0.22, 1) 0.15s, filter 1.4s ease 0.15s;
     }
@@ -123,26 +127,26 @@
       margin: 0 auto;
     }
     .plan-intro__title {
-      font-family: "Noto Serif JP", serif;
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
       font-weight: 300;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.06em;
       color: #2e2519;
-      margin-bottom: 0.8rem;
+      margin-bottom: 1.2rem;
     }
     .plan-intro__sep {
-      width: 40px;
+      width: 50px;
       height: 1px;
-      background: rgba(61,53,48,0.2);
-      margin: 0 auto 1.5rem;
+      background: rgba(61,53,48,0.25);
+      margin: 0 auto 2rem;
     }
     .plan-intro__body {
       font-family: "Noto Serif JP", serif;
-      font-size: 0.6rem;
+      font-size: clamp(0.65rem, 1.5vw, 0.75rem);
       font-weight: 300;
-      line-height: 2.4;
-      color: rgba(61,53,48,0.55);
-      letter-spacing: 0.02em;
+      line-height: 2.2;
+      color: rgba(61,53,48,0.75);
+      letter-spacing: 0.05em;
       max-width: 550px;
       margin: 0 auto;
     }
@@ -709,9 +713,26 @@
       .plan-intro {
         padding: 2rem 1rem;
       }
+      .page-hero {
+        align-items: flex-start !important;
+      }
+      .page-hero__content {
+        transform: translateY(0) !important;
+        padding-top: 20vh;
+      }
       .page-hero__title {
-        font-size: 1.8rem;
-        letter-spacing: 0.08em;
+        font-size: 2rem;
+        letter-spacing: 0.1em;
+      }
+      .page-hero__subtitle {
+        font-size: 1.2rem !important;
+        letter-spacing: 0.3em;
+        margin-top: 0.7rem;
+      }
+      .page-hero__sub2 {
+        font-size: 0.5rem !important;
+        letter-spacing: 0.22em;
+        margin-top: 0.4rem;
       }
       .plan-section {
         padding: 0 1rem 2.5rem;
@@ -772,6 +793,10 @@
     <a href="dress.html">Dress</a>
     <a href="qa.html">Q&A</a>
     <a href="contact.html">Contact</a>
+    <div class="nav__menu-subs">
+      <a href="policy-japan.html">Policy — Japan</a>
+      <a href="policy-paris.html">Policy — Paris</a>
+    </div>
     <a href="https://www.instagram.com/ukigumo_films/" target="_blank" rel="noopener" class="nav-instagram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
     <span class="nav__menu-brand">ukigumo films — Tokyo</span>
   </div>
@@ -790,7 +815,7 @@
   <!-- Intro -->
   <section style="padding: 0; background: #fff;">
     <div class="plan-intro">
-      <h2 class="plan-intro__title">パリプラン</h2>
+      <h2 class="plan-intro__title">Paris Plan</h2>
       <div class="plan-intro__sep"></div>
       <p class="plan-intro__body">
         パリの美しい街並みを舞台に<br>
@@ -809,19 +834,20 @@
         <h3 class="plan-card__name">Half Day Plan</h3>
         <div class="plan-card__sep"></div>
         <div class="plan-card__price-wrap">
-          <span class="plan-card__price-main">&yen;388,000</span>
+          <span class="plan-card__price-main">&yen;438,000</span>
           <span class="plan-card__price-tax">税込</span>
         </div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.55rem; font-weight:300; color:rgba(61,53,48,0.55); letter-spacing:0.08em; margin-top:-0.5rem; margin-bottom:0.8rem;">撮影＋ヘアメイク込み</div>
 
         <div class="pricing-block">
           <div class="pricing-block__header">撮影プラン</div>
           <div class="pricing-row">
-            <span class="pricing-row__label">撮影</span>
-            <span class="pricing-row__value">&yen;388,000</span>
-          </div>
-          <div class="pricing-row">
             <span class="pricing-row__label">撮影 + ヘアメイク</span>
             <span class="pricing-row__value">&yen;438,000</span>
+          </div>
+          <div class="pricing-row">
+            <span class="pricing-row__label">ヘアメイクなしの場合</span>
+            <span class="pricing-row__value">&yen;388,000</span>
           </div>
         </div>
 
@@ -849,6 +875,8 @@
             <span class="pricing-row__value">4〜5箇所</span>
           </div>
         </div>
+
+        <p style="font-family:'Noto Serif JP',serif; font-size:0.55rem; font-weight:300; color:rgba(61,53,48,0.55); letter-spacing:0.05em; text-align:center; margin-top:0.9rem; line-height:1.6;">※ ドレス＋タキシード付きプラン準備中</p>
       </div>
     </div>
 
@@ -858,19 +886,20 @@
         <h3 class="plan-card__name">All Day Plan</h3>
         <div class="plan-card__sep"></div>
         <div class="plan-card__price-wrap">
-          <span class="plan-card__price-main">&yen;528,000</span>
+          <span class="plan-card__price-main">&yen;598,000</span>
           <span class="plan-card__price-tax">税込</span>
         </div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.55rem; font-weight:300; color:rgba(61,53,48,0.55); letter-spacing:0.08em; margin-top:-0.5rem; margin-bottom:0.8rem;">撮影＋ヘアメイク込み</div>
 
         <div class="pricing-block">
           <div class="pricing-block__header">撮影プラン</div>
           <div class="pricing-row">
-            <span class="pricing-row__label">撮影</span>
-            <span class="pricing-row__value">&yen;528,000</span>
-          </div>
-          <div class="pricing-row">
             <span class="pricing-row__label">撮影 + ヘアメイク</span>
             <span class="pricing-row__value">&yen;598,000</span>
+          </div>
+          <div class="pricing-row">
+            <span class="pricing-row__label">ヘアメイクなしの場合</span>
+            <span class="pricing-row__value">&yen;528,000</span>
           </div>
         </div>
 
@@ -898,6 +927,8 @@
             <span class="pricing-row__value">7〜8箇所</span>
           </div>
         </div>
+
+        <p style="font-family:'Noto Serif JP',serif; font-size:0.55rem; font-weight:300; color:rgba(61,53,48,0.55); letter-spacing:0.05em; text-align:center; margin-top:0.9rem; line-height:1.6;">※ ドレス＋タキシード付きプラン準備中</p>
       </div>
     </div>
     </div>
@@ -910,6 +941,10 @@
       <div class="plan-section__sep"></div>
 
       <div class="options-grid reveal">
+      <div class="option-item">
+        <span class="option-item__name">代表指名</span>
+        <span class="option-item__price">¥55,000</span>
+      </div>
       <div class="option-item">
         <span class="option-item__name">天候予備日（1日）</span>
         <span class="option-item__price">¥55,000</span>
@@ -997,7 +1032,8 @@
       <a href="plan.html">Plan & Price</a>
       <a href="dress.html">Dress</a>
       <a href="gallery.html">Gallery</a>
-      <a href="qa.html">Q&A / Policy</a>
+      <a href="qa.html">Q&A</a>
+      <a href="policy-japan.html">Policy</a>
       <a href="contact.html">Contact</a>
     </div>
     <p class="footer__copy">&copy; 2026 ukigumo wedding. All rights reserved.</p>

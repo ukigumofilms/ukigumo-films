@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy — Paris | ukigumo</title>
+  <meta name="description" content="ukigumo wedding — パリ（海外）撮影のポリシー。ご予約の流れ・キャンセル・日程変更・天候・納品・ロケーション許可・移動・免責事項について。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <style>
+    /* ===== Page Hero ===== */
+    .page-hero {
+      position: relative;
+      height: 80vh;
+      min-height: 450px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-hero__image {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      transition: transform 12s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+    .page-hero.active .page-hero__image { transform: scale(1.1); }
+    .page-hero__overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.55) 100%);
+      z-index: 1;
+    }
+    .page-hero__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+    }
+    .page-hero__title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      filter: blur(3px);
+      transition: opacity 0.8s ease, filter 0.6s ease;
+    }
+    .page-hero__title.show {
+      opacity: 1;
+      filter: blur(0);
+      transition: opacity 1.5s cubic-bezier(0.19, 1, 0.22, 1), filter 1.2s ease;
+    }
+    .page-hero__subtitle {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      margin-top: 1rem;
+      color: rgba(255,255,255,0.95);
+      text-shadow: 0 1px 10px rgba(0,0,0,0.5);
+      opacity: 0;
+      filter: blur(3px);
+      transition: opacity 0.8s ease, filter 0.6s ease;
+    }
+    .page-hero__subtitle.show {
+      opacity: 0.95;
+      filter: blur(0);
+      transition: opacity 1.5s cubic-bezier(0.19, 1, 0.22, 1), filter 1.2s ease;
+    }
+
+    /* ===== Policy Intro ===== */
+    .policy-intro {
+      background: #fff;
+      text-align: center;
+      padding: 5rem 2rem 1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .policy-intro__title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: #2e2519;
+      margin-bottom: 1.2rem;
+    }
+    .policy-intro__sep {
+      width: 50px;
+      height: 1px;
+      background: rgba(61,53,48,0.25);
+      margin: 0 auto 2rem;
+    }
+    .policy-intro__body {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(0.65rem, 1.4vw, 0.72rem);
+      font-weight: 300;
+      line-height: 2;
+      color: rgba(61,53,48,0.75);
+      letter-spacing: 0.05em;
+      margin: 0 auto;
+    }
+    .policy-intro__note {
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.65rem;
+      color: rgba(61,53,48,0.5);
+      margin-top: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ===== Policy Toggle Tabs ===== */
+    .policy-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 2.5rem 1rem 0;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .policy-toggle a {
+      transition: color 0.3s ease, border-color 0.3s ease, letter-spacing 0.4s ease;
+    }
+    .policy-toggle a:hover { letter-spacing: 0.2em; }
+    .policy-toggle a {
+      flex: 1;
+      text-align: center;
+      padding: 0.9rem 1rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: rgba(61,53,48,0.5);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(61,53,48,0.15);
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .policy-toggle a.active {
+      color: #2a2420;
+      border-bottom: 2px solid #c9a96e;
+    }
+    .policy-toggle a:hover {
+      color: #2a2420;
+    }
+
+    /* ===== Policy Section ===== */
+    .policy-container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 2.5rem 3.5rem;
+    }
+    .policy-subsection {
+      margin-bottom: 1.8rem;
+      padding: 2rem 2.2rem;
+      border: 1px solid rgba(61,53,48,0.08);
+      background: #fff;
+      border-radius: 4px;
+      position: relative;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.6s ease;
+    }
+    .policy-subsection.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .policy-subsection h3 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.85rem;
+      color: #2a2420;
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(61,53,48,0.12);
+    }
+    .policy-subsection h4 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.68rem;
+      color: #2a2420;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+    .policy-subsection h4:first-of-type { margin-top: 0.3rem; }
+
+    .policy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+    .policy-table th,
+    .policy-table td {
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.66rem;
+      font-weight: 300;
+      line-height: 1.7;
+      letter-spacing: 0.04em;
+      text-wrap: pretty;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+    .policy-table th:first-child,
+    .policy-table td:first-child { width: 55%; }
+    .policy-table th:last-child,
+    .policy-table td:last-child { width: 45%; text-align: right; }
+    .policy-table th {
+      font-weight: 400;
+      color: #2a2420;
+      background: rgba(245,243,239,0.5);
+      border-bottom: 1px solid rgba(61,53,48,0.08);
+      letter-spacing: 0.05em;
+    }
+    .policy-table td {
+      color: rgba(61,53,48,0.85);
+      border-bottom: 1px solid rgba(61,53,48,0.05);
+    }
+    .policy-table tbody tr:last-child td { border-bottom: none; }
+
+    .policy-text {
+      font-family: "Noto Serif JP", serif;
+      font-weight: 300;
+      color: rgba(61,53,48,0.82);
+      line-height: 2.1;
+      margin-bottom: 0.7rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-wrap: pretty;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+    .policy-text strong {
+      font-weight: 400;
+      color: #2a2420;
+    }
+    .policy-note {
+      font-family: "Noto Serif JP", serif;
+      font-weight: 300;
+      color: rgba(61,53,48,0.55);
+      line-height: 1.9;
+      margin-top: 0.5rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+      text-wrap: pretty;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+    .policy-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0.8rem 0;
+    }
+    .policy-list li {
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.66rem;
+      font-weight: 300;
+      color: rgba(61,53,48,0.82);
+      line-height: 2.1;
+      letter-spacing: 0.06em;
+      padding-left: 1rem;
+      position: relative;
+      text-wrap: pretty;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+    .policy-list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+      color: rgba(61,53,48,0.4);
+    }
+
+    /* Flow steps */
+    .policy-flow {
+      counter-reset: flow-counter;
+    }
+    .policy-flow__step {
+      position: relative;
+      padding: 0.9rem 0 0.9rem 2.6rem;
+      border-bottom: 1px solid rgba(61,53,48,0.06);
+    }
+    .policy-flow__step:last-child { border-bottom: none; }
+    .policy-flow__step::before {
+      counter-increment: flow-counter;
+      content: "0" counter(flow-counter);
+      position: absolute;
+      left: 0;
+      top: 1.1rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.9rem;
+      color: #c9a96e;
+      letter-spacing: 0.08em;
+    }
+    .policy-flow__title {
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.72rem;
+      color: #2a2420;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+    .policy-flow__desc {
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.62rem;
+      color: rgba(61,53,48,0.7);
+      font-weight: 300;
+      line-height: 1.9;
+      letter-spacing: 0.05em;
+      text-wrap: pretty;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+
+    .section-divider {
+      width: 1px;
+      height: 40px;
+      margin: 2.5rem auto;
+      background-color: #2a2420;
+      opacity: 0.25;
+    }
+
+    /* ===== CTA Link Bar ===== */
+    .policy-cta {
+      max-width: 820px;
+      margin: 2rem auto 0;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      background: rgba(245,243,239,0.5);
+      border-radius: 4px;
+    }
+    .policy-cta p {
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.68rem;
+      color: rgba(61,53,48,0.75);
+      font-weight: 300;
+      line-height: 1.9;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.2rem;
+      text-wrap: pretty;
+    }
+    .policy-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #2a2420;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      padding: 0.5rem 1.4rem;
+      border: 1px solid rgba(61,53,48,0.2);
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+    .policy-cta a:hover {
+      background: #2a2420;
+      color: #fff;
+      border-color: #2a2420;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .page-hero { height: 70vh; min-height: 420px; }
+      .policy-intro { padding: 3rem 1.2rem 0.5rem; }
+      .policy-container { padding: 1.5rem 1rem 2rem; }
+      .policy-subsection { padding: 1.3rem 1.2rem; margin-bottom: 1.3rem; }
+      .policy-subsection h3 { font-size: 0.78rem; letter-spacing: 0.12em; }
+      .policy-table th,
+      .policy-table td { padding: 0.55rem 0.5rem; font-size: 0.6rem; }
+      .policy-toggle { padding: 1.5rem 1rem 0; }
+      .policy-toggle a { font-size: 0.72rem; padding: 0.8rem 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Side Labels -->
+  <span class="side-text side-text--left side-text--dark">policy &mdash; paris</span>
+  <span class="side-text side-text--right side-text--dark">ukigumo wedding &mdash; all rights reserved.</span>
+
+  <!-- Navigation -->
+  <nav class="nav nav--light">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="images/logo/logo-white.png" alt="ukigumo" class="nav__logo-light">
+        <img src="images/logo/logo-black.png" alt="ukigumo" class="nav__logo-dark">
+      </a>
+      <div class="nav__links">
+        <a href="plan.html">Plan / Price</a>
+        <a href="dress.html">Dress</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="qa.html">Q&A</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="nav__hamburger" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav__menu">
+    <a href="index.html">Home</a>
+    <a href="plan.html">Plan / Price</a>
+    <div class="nav__menu-subs">
+      <a href="plan-japan.html">Japan</a>
+      <a href="plan-paris.html">Paris</a>
+      <a href="plan-europa.html">Europa</a>
+    </div>
+    <a href="gallery.html">Gallery</a>
+    <a href="dress.html">Dress</a>
+    <a href="qa.html">Q&A</a>
+    <a href="contact.html">Contact</a>
+    <div class="nav__menu-subs">
+      <a href="policy-japan.html">Policy — Japan</a>
+      <a href="policy-paris.html">Policy — Paris</a>
+    </div>
+    <a href="https://www.instagram.com/ukigumo_films/" target="_blank" rel="noopener" class="nav-instagram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+    <span class="nav__menu-brand">ukigumo films — Tokyo</span>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero" data-nav-dark>
+    <img src="images/hero-paris.jpg" alt="Policy — Paris" class="page-hero__image">
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content">
+      <h1 class="page-hero__title">Policy</h1>
+      <p class="page-hero__subtitle">Paris</p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section style="padding: 0; background: #fff;">
+    <div class="policy-intro">
+      <h2 class="policy-intro__title">Policy</h2>
+      <div class="policy-intro__sep"></div>
+      <p class="policy-intro__body">
+        ご契約前に必ずご一読ください。<br>
+        海外（パリ）撮影に関するポリシーをまとめております。
+      </p>
+      <p class="policy-intro__note">※ パリ以外の撮影地につきましても基本内容は一律です</p>
+    </div>
+  </section>
+
+  <!-- Toggle -->
+  <div class="policy-toggle">
+    <a href="policy-japan.html">国内撮影</a>
+    <a href="policy-paris.html" class="active">海外撮影</a>
+  </div>
+
+  <!-- Policy Content -->
+  <div class="policy-container">
+
+    <!-- 01 ご予約〜撮影までの流れ -->
+    <div class="policy-subsection reveal">
+      <h3>ご予約〜撮影までの流れ</h3>
+      <div class="policy-flow">
+        <div class="policy-flow__step">
+          <div class="policy-flow__title">お見積り依頼／スケジュール調整</div>
+        </div>
+        <div class="policy-flow__step">
+          <div class="policy-flow__title">撮影内容確定後、スケジュール仮押さえ</div>
+        </div>
+        <div class="policy-flow__step">
+          <div class="policy-flow__title">ご入金（ご予約確定）</div>
+          <div class="policy-flow__desc">仮予約から7日以内に、<br>内金として ¥150,000 をお支払いください。<br>ご入金確認後、正式にご予約となります。</div>
+        </div>
+        <div class="policy-flow__step">
+          <div class="policy-flow__title">撮影イメージのヒアリング</div>
+          <div class="policy-flow__desc">LINEグループにてイメージやご希望を伺います。<br>ご希望があればオンライン打ち合わせも可能です。</div>
+        </div>
+        <div class="policy-flow__step">
+          <div class="policy-flow__title">撮影当日</div>
+        </div>
+        <div class="policy-flow__step">
+          <div class="policy-flow__title">残金ご請求</div>
+          <div class="policy-flow__desc">撮影後に請求書をお送りしますので、<br>7日以内にお支払いをお願いいたします。</div>
+        </div>
+        <div class="policy-flow__step">
+          <div class="policy-flow__title">納品</div>
+          <div class="policy-flow__desc">写真・映像ともに<br>約8週間以内にデータ納品いたします。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 キャンセル -->
+    <div class="policy-subsection reveal">
+      <h3>キャンセルについて</h3>
+      <h4>お客様のご都合によるキャンセル</h4>
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>キャンセル時期</th>
+            <th>キャンセル料</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ご成約〜3ヶ月前</td><td>料金の 30%</td></tr>
+          <tr><td>撮影日3ヶ月前〜1ヶ月前</td><td>料金の 50%</td></tr>
+          <tr><td>撮影日1ヶ月前〜1週間前</td><td>料金の 80%</td></tr>
+          <tr><td>撮影日1週間前〜当日</td><td>料金の 100%</td></tr>
+        </tbody>
+      </table>
+      <p class="policy-note">※ 交通機関・宿泊施設のキャンセル料は、<br>各所規定に基づき別途発生いたします。</p>
+      <p class="policy-note">※ オプションもキャンセル料の対象となります。</p>
+      <p class="policy-note">※ 体調不良による日程変更もキャンセル料が発生いたしますので、<br>予めご了承ください。</p>
+    </div>
+
+    <!-- 03 日程変更 -->
+    <div class="policy-subsection reveal">
+      <h3>日程変更について</h3>
+      <h4>お客様のご都合による日程変更</h4>
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>変更時期</th>
+            <th>変更料</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ご成約〜撮影日30日前まで</td><td>料金の 10%</td></tr>
+          <tr><td>撮影日30日前〜3日前</td><td>料金の 20%</td></tr>
+          <tr><td>撮影日3日前〜当日</td><td>料金の 50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 04 天候 -->
+    <div class="policy-subsection reveal">
+      <h3>天候について</h3>
+      <p class="policy-text">
+        パリは雨が続くことは少なく、<br>時間や場所を調整しながら撮影可能です。<br><strong>基本的には雨天決行</strong>となります。
+      </p>
+      <p class="policy-text">
+        荒天時は可能な限り時間調整を行います。
+      </p>
+      <p class="policy-note">※ 撮影日の変更は原則不可／オプションにて予備日確保が可能です。</p>
+    </div>
+
+    <!-- 05 納品 -->
+    <div class="policy-subsection reveal">
+      <h3>納品について</h3>
+      <p class="policy-text">
+        <strong>写真納品・映像納品それぞれ約8週間</strong>を目安に納品いたします。
+      </p>
+      <p class="policy-text">
+        納品後の訂正や再編集、曲の変更は<br>致しかねますのでご了承ください。
+      </p>
+      <p class="policy-note">※ やむを得ない場合は追加代金 ¥11,000 にて対応を承ります。</p>
+    </div>
+
+    <!-- 06 ロケーション・撮影許可 -->
+    <div class="policy-subsection reveal">
+      <h3>ロケーション・撮影許可について</h3>
+      <p class="policy-text">
+        パリ市内の一般的なロケーションは申請不要で撮影できます。
+      </p>
+      <p class="policy-text">
+        ホテルや美術館など特別な場所については、<br><strong>申請および費用はお客様ご負担</strong>となります。
+      </p>
+      <p class="policy-note">※ 季節や天候により、サンプルと景観が異なる場合があります。</p>
+    </div>
+
+    <!-- 07 編集 -->
+    <div class="policy-subsection reveal">
+      <h3>編集について</h3>
+      <p class="policy-text">
+        納品後の再編集・楽曲差し替えは原則不可ですが、<br>やむを得ない場合は <strong>¥11,000</strong> にて承ります。
+      </p>
+    </div>
+
+    <!-- 08 撮影地間の移動 -->
+    <div class="policy-subsection reveal">
+      <h3>撮影地間の移動について</h3>
+      <p class="policy-text">
+        Uber などをお客様ご自身で都度ご手配いただいております。
+      </p>
+      <p class="policy-note">※ 目的地は事前にご案内いたします。</p>
+    </div>
+
+    <!-- 09 申請 -->
+    <div class="policy-subsection reveal">
+      <h3>申請について</h3>
+      <p class="policy-text">以下に該当する場合、お客様ご自身で<br>許可の申請をお願いしております。<br>申請にかかる費用のご負担もお願いいたします。</p>
+      <ul class="policy-list">
+        <li>撮影場所の許可が必要な場合</li>
+        <li>ドローンの撮影許可が必要な場合</li>
+        <li>曲の著作権申請が必要な場合</li>
+      </ul>
+    </div>
+
+    <!-- 10 機材・データ破損 -->
+    <div class="policy-subsection reveal">
+      <h3>機材・データ破損について</h3>
+      <p class="policy-text">
+        当日に機材の不具合で撮影が実施できなくなった場合、<br>または撮影データの破損で納品不可となった場合は、<br><strong>再撮影（無料）</strong>させていただきます。
+      </p>
+      <p class="policy-note">※ お支払いいただいた金額以上のご返金は致しかねます。</p>
+    </div>
+
+    <!-- 11 トラブル -->
+    <div class="policy-subsection reveal">
+      <h3>トラブルについて</h3>
+      <p class="policy-text">下記については責任を負いかねますのでご了承ください。</p>
+      <ul class="policy-list">
+        <li>撮影において発生した事故や怪我、病気</li>
+        <li>撮影に参加するにあたっての往路／帰路等、<br>移動中において発生した事故</li>
+      </ul>
+    </div>
+
+    <!-- 12 お客様情報 -->
+    <div class="policy-subsection reveal">
+      <h3>お客様情報・SNS掲載について</h3>
+      <p class="policy-text">
+        撮影させていただいたお写真・映像は<br>浮雲のSNSにて掲載させていただく可能性があります。
+      </p>
+      <p class="policy-note">※ 掲載NGの方は、ご契約時にお申し付けください。</p>
+    </div>
+
+    <!-- 13 お願い -->
+    <div class="policy-subsection reveal">
+      <h3>お願い事項</h3>
+      <p class="policy-text">
+        サービスの提供にあたり、<br>スタッフ・関係先に対する誹謗中傷等を<br>行うことはお止めください。
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="background: #fff;">
+    <div class="footer__logo">
+      <a href="index.html"><img src="images/logo/logo-black.png" alt="ukigumo"></a>
+    </div>
+    <div class="footer__links">
+      <a href="plan.html">Plan & Price</a>
+      <a href="dress.html">Dress</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="qa.html">Q&A</a>
+      <a href="policy-japan.html">Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer__copy">&copy; 2026 ukigumo wedding. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js?v=2"></script>
+  <script>
+    (function(){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    })();
+
+    window.addEventListener('load', function() {
+      var hero = document.querySelector('.page-hero');
+      if (hero) {
+        setTimeout(function() { hero.classList.add('active'); }, 100);
+      }
+      var heroTitle = document.querySelector('.page-hero__title');
+      var heroSub = document.querySelector('.page-hero__subtitle');
+      setTimeout(function() { if (heroTitle) heroTitle.classList.add('show'); }, 300);
+      setTimeout(function() { if (heroSub) heroSub.classList.add('show'); }, 500);
+    });
+  </script>
+
+</body>
+</html>
